@@ -9,7 +9,7 @@
             <xpath expr="//div[@name='button_box']" position="inside">
                 <button name="action_view_library_loans" type="object" class="oe_stat_button" icon="fa-book"
                         invisible="not is_library_member" groups="library_plus.group_library_user">
-                    <field name="library_active_loan_count" widget="statinfo" string="Library loans"/>
+                    <field name="library_active_loan_count" widget="statinfo" string="Current loans"/>
                 </button>
             </xpath>
             <xpath expr="//notebook" position="inside">

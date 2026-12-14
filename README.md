@@ -26,6 +26,19 @@ prolongations, pénalités de retard, file de réservations, recherche ISBN, rap
 | Reporting | Loan analysis (graph, pivot, calendar of due dates), filters for late loans and unpaid fines |
 | Security | Librarian and Library manager groups; members only ever see their own records in the portal |
 
+## Screenshots
+
+Captured automatically from a real Odoo 19 instance with the demo data (workflow `screenshots.yml`).
+Members, company and book covers are fictional demo data.
+
+| | |
+|---|---|
+| ![Catalogue](docs/screenshots/01-catalogue.png) Catalogue with availability | ![Book](docs/screenshots/02-book.png) Book, copies and ISBN lookup |
+| ![Late loan](docs/screenshots/04-late-loan.png) Late loan: 11 days, 2 grace days, fine computed, overdue e-mail logged | ![Loans](docs/screenshots/03-loans.png) Loans list |
+| ![Member](docs/screenshots/06-member.png) Member tab on the contact | ![Reservations](docs/screenshots/08-reservations.png) Reservation queue |
+| ![Analysis](docs/screenshots/09-analysis.png) Loan analysis by month and status | ![Policies](docs/screenshots/10-policies.png) Loan policies per membership type |
+| ![Portal](docs/screenshots/11-portal.png) Member portal at `/my/library` | ![Returned loan](docs/screenshots/05-returned-loan.png) Returned loan |
+
 ## Tests
 
 `addons/library_plus/tests` covers the business rules: ISBN checksums and lookup (mocked), checkout rules, quota,
