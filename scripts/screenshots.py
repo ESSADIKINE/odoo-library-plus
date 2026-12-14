@@ -60,9 +60,11 @@ with sync_playwright() as p:
     page.wait_for_url("**/odoo**", timeout=60000)
     for name, path in SHOTS:
         page.goto(f"{URL}{path}")
-        page.wait_for_load_state("networkidle")
+        page.wait_for_load_state("load")
         if not path.startswith("/my"):
-            page.wait_for_selector(".o_action_manager .o_view_controller, .o_form_view", timeout=30000)
+            page.wait_for_selector(".o_action_manager .o_view_controller, .o_form_view", timeout=60000)
+        else:
+            page.wait_for_selector(".o_library_portal", timeout=60000)
         if name == "06-member":
             tab = page.locator("a.nav-link", has_text="Library")
             if tab.count():
