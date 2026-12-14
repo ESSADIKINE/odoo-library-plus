@@ -1,0 +1,58 @@
+name: Screenshots
+
+on:
+  workflow_dispatch:
+
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      db:
+        image: postgres:16
+        env:
+          POSTGRES_USER: odoo
+          POSTGRES_PASSWORD: odoo
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U odoo"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create the demo database
+        run: |
+          docker run --rm --network host -v "$PWD/addons:/mnt/extra-addons" odoo:19.0 \
+            odoo --db_host 127.0.0.1 --db_user odoo --db_password odoo -d demo \
+            --addons-path=/mnt/extra-addons,/usr/lib/python3/dist-packages/odoo/addons \
+            -i library_plus --with-demo --stop-after-init
+
+      - name: Start Odoo
+        run: |
+          docker run -d --name odoo --network host -v "$PWD/addons:/mnt/extra-addons" odoo:19.0 \
+            odoo --db_host 127.0.0.1 --db_user odoo --db_password odoo -d demo --db-filter '^demo$' \
+            --addons-path=/mnt/extra-addons,/usr/lib/python3/dist-packages/odoo/addons --http-port 8069
+          for i in $(seq 1 60); do curl -sf http://localhost:8069/web/login >/dev/null && break; sleep 2; done
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Capture
+        run: |
+          pip install playwright
+          playwright install --with-deps chromium
+          python scripts/screenshots.py http://localhost:8069 demo screenshots
+
+      - name: Odoo log on failure
+        if: failure()
+        run: docker logs odoo | tail -100
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: screenshots/
