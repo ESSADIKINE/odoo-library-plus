@@ -1,6 +1,6 @@
 from datetime import timedelta
 
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import UserError
 from odoo.tests import tagged
 
 from .common import LibraryCase
@@ -40,7 +40,7 @@ class TestLoans(LibraryCase):
 
     def test_copy_cannot_be_lent_twice(self):
         self.lend(self.member, self.copy_a)
-        with self.assertRaises((UserError, ValidationError)):
+        with self.assertRaises(UserError):  # ValidationError is a UserError
             self.lend(self.member_two, self.copy_a)
 
     def test_late_return_fine_with_grace_days(self):

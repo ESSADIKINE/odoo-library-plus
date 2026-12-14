@@ -41,7 +41,7 @@ class LibraryReservation(models.Model):
     hold_until = fields.Date(readonly=True, tracking=True)
     queue_position = fields.Integer(compute="_compute_queue_position", string="Position in queue")
 
-    @api.depends("state", "date_request", "book_id")
+    @api.depends("state", "date_request", "book_id", "book_id.reservation_ids.state")
     def _compute_queue_position(self):
         for reservation in self:
             if reservation.state != "waiting" or not reservation.book_id:

@@ -25,7 +25,7 @@ class LibraryPortal(CustomerPortal):
             )
         return values
 
-    @http.route(["/my/library"], type="http", auth="user")
+    @http.route(["/my/library"], type="http", auth="user", website=True)
     def portal_my_library(self, **kwargs):
         member = self._library_member()
         values = self._prepare_portal_layout_values()
