@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_library_root" name="Library" web_icon="library_plus,static/description/icon.png"
+              groups="group_library_user" sequence="40"/>
+
+    <menuitem id="menu_library_desk" name="Desk" parent="menu_library_root" sequence="10"/>
+    <menuitem id="menu_library_loans" name="Loans" parent="menu_library_desk" action="library_loan_action" sequence="10"/>
+    <menuitem id="menu_library_return" name="Return by barcode" parent="menu_library_desk" action="library_return_wizard_action" sequence="20"/>
+    <menuitem id="menu_library_reservations" name="Reservations" parent="menu_library_desk" action="library_reservation_action" sequence="30"/>
+    <menuitem id="menu_library_members" name="Members" parent="menu_library_desk" action="library_member_action" sequence="40"/>
+
+    <menuitem id="menu_library_catalogue" name="Catalogue" parent="menu_library_root" sequence="20"/>
+    <menuitem id="menu_library_books" name="Books" parent="menu_library_catalogue" action="library_book_action" sequence="10"/>
+    <menuitem id="menu_library_copies" name="Copies" parent="menu_library_catalogue" action="library_copy_action" sequence="20"/>
+    <menuitem id="menu_library_authors" name="Authors" parent="menu_library_catalogue" action="library_author_action" sequence="30"/>
+
+    <menuitem id="menu_library_reporting" name="Reporting" parent="menu_library_root" sequence="30"/>
+    <menuitem id="menu_library_analysis" name="Loan analysis" parent="menu_library_reporting" action="library_loan_action_analysis" sequence="10"/>
+
+    <menuitem id="menu_library_config" name="Configuration" parent="menu_library_root" groups="group_library_manager" sequence="90"/>
+    <menuitem id="menu_library_categories" name="Categories" parent="menu_library_config" action="library_category_action" sequence="10"/>
+    <menuitem id="menu_library_membership_types" name="Membership types" parent="menu_library_config" action="library_membership_type_action" sequence="20"/>
+</odoo>

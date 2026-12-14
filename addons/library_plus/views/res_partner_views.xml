@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Library tab and buttons on the contact form. -->
+    <record id="res_partner_view_form_library" model="ir.ui.view">
+        <field name="name">res.partner.form.library</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_library_loans" type="object" class="oe_stat_button" icon="fa-book"
+                        invisible="not is_library_member" groups="library_plus.group_library_user">
+                    <field name="library_active_loan_count" widget="statinfo" string="Library loans"/>
+                </button>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Library" name="library" groups="library_plus.group_library_user">
+                    <div class="mb-3">
+                        <button name="action_library_enrol" type="object" string="Enrol as member" class="btn-primary"
+                                invisible="is_library_member"/>
+                        <button name="action_library_renew_membership" type="object" string="Renew membership"
+                                invisible="not is_library_member"/>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="is_library_member"/>
+                            <field name="library_member_number"/>
+                            <field name="library_membership_type_id"/>
+                            <field name="library_membership_state" widget="badge"
+                                   decoration-success="library_membership_state == 'active'"
+                                   decoration-danger="library_membership_state == 'expired'"/>
+                        </group>
+                        <group>
+                            <field name="library_member_since"/>
+                            <field name="library_membership_expiry"/>
+                            <field name="library_loan_count"/>
+                            <field name="library_unpaid_fines"/>
+                            <field name="library_currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="library_member_view_list" model="ir.ui.view">
+        <field name="name">res.partner.list.library</field>
+        <field name="model">res.partner</field>
+        <field name="priority">50</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="library_member_number"/>
+                <field name="name"/>
+                <field name="email"/>
+                <field name="phone" optional="show"/>
+                <field name="library_membership_type_id"/>
+                <field name="library_membership_expiry"/>
+                <field name="library_membership_state" widget="badge"
+                       decoration-success="library_membership_state == 'active'"
+                       decoration-danger="library_membership_state == 'expired'"/>
+                <field name="library_active_loan_count"/>
+                <field name="library_unpaid_fines"/>
+                <field name="library_currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="library_member_view_search" model="ir.ui.view">
+        <field name="name">res.partner.search.library</field>
+        <field name="model">res.partner</field>
+        <field name="priority">50</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="library_member_number"/>
+                <field name="email"/>
+                <field name="library_membership_type_id"/>
+                <filter name="filter_expiring" string="Expires within 30 days"
+                        domain="[('library_membership_expiry', '&lt;=', (context_today() + relativedelta(days=30)).strftime('%Y-%m-%d'))]"/>
+                <group>
+                    <filter name="group_type" string="Membership type" context="{'group_by': 'library_membership_type_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="library_member_action" model="ir.actions.act_window">
+        <field name="name">Members</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('is_library_member', '=', True)]</field>
+        <field name="context">{'default_is_library_member': True}</field>
+        <field name="search_view_id" ref="library_member_view_search"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('library_member_view_list')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('base.view_partner_form')})]"/>
+    </record>
+</odoo>

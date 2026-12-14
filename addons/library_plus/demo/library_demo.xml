@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Categories -->
+    <record id="demo_cat_literature" model="library.category"><field name="name">Literature</field></record>
+    <record id="demo_cat_novel" model="library.category">
+        <field name="name">Novels</field>
+        <field name="parent_id" ref="demo_cat_literature"/>
+    </record>
+    <record id="demo_cat_poetry" model="library.category">
+        <field name="name">Poetry</field>
+        <field name="parent_id" ref="demo_cat_literature"/>
+    </record>
+    <record id="demo_cat_social" model="library.category"><field name="name">Social sciences</field></record>
+    <record id="demo_cat_computing" model="library.category"><field name="name">Computing</field></record>
+
+    <!-- Authors -->
+    <record id="demo_author_chraibi" model="library.author">
+        <field name="name">Driss Chraïbi</field>
+        <field name="country_id" ref="base.ma"/>
+    </record>
+    <record id="demo_author_mernissi" model="library.author">
+        <field name="name">Fatima Mernissi</field>
+        <field name="country_id" ref="base.ma"/>
+    </record>
+    <record id="demo_author_laabi" model="library.author">
+        <field name="name">Abdellatif Laâbi</field>
+        <field name="country_id" ref="base.ma"/>
+    </record>
+    <record id="demo_author_khaldun" model="library.author">
+        <field name="name">Ibn Khaldun</field>
+    </record>
+    <record id="demo_author_hugo" model="library.author">
+        <field name="name">Victor Hugo</field>
+        <field name="country_id" ref="base.fr"/>
+    </record>
+
+    <!-- Books (no ISBN in demo data: the ISBN lookup is shown on a book you add) -->
+    <record id="demo_book_passe_simple" model="library.book">
+        <field name="name">Le Passé simple</field>
+        <field name="author_ids" eval="[(6, 0, [ref('demo_author_chraibi')])]"/>
+        <field name="category_id" ref="demo_cat_novel"/>
+        <field name="language">fr</field>
+        <field name="publication_year">1954</field>
+        <field name="replacement_cost">90</field>
+    </record>
+    <record id="demo_book_harem" model="library.book">
+        <field name="name">Rêves de femmes : une enfance au harem</field>
+        <field name="author_ids" eval="[(6, 0, [ref('demo_author_mernissi')])]"/>
+        <field name="category_id" ref="demo_cat_social"/>
+        <field name="language">fr</field>
+        <field name="replacement_cost">110</field>
+    </record>
+    <record id="demo_book_muqaddima" model="library.book">
+        <field name="name">المقدمة (Al-Muqaddima)</field>
+        <field name="author_ids" eval="[(6, 0, [ref('demo_author_khaldun')])]"/>
+        <field name="category_id" ref="demo_cat_social"/>
+        <field name="language">ar</field>
+        <field name="replacement_cost">150</field>
+    </record>
+    <record id="demo_book_miserables" model="library.book">
+        <field name="name">Les Misérables</field>
+        <field name="author_ids" eval="[(6, 0, [ref('demo_author_hugo')])]"/>
+        <field name="category_id" ref="demo_cat_novel"/>
+        <field name="language">fr</field>
+        <field name="publication_year">1862</field>
+        <field name="replacement_cost">120</field>
+    </record>
+    <record id="demo_book_python" model="library.book">
+        <field name="name">Introduction to Python for data analysis</field>
+        <field name="category_id" ref="demo_cat_computing"/>
+        <field name="language">en</field>
+        <field name="replacement_cost">250</field>
+    </record>
+
+    <!-- Copies -->
+    <record id="demo_copy_passe_1" model="library.book.copy"><field name="book_id" ref="demo_book_passe_simple"/><field name="shelf">A-12</field></record>
+    <record id="demo_copy_passe_2" model="library.book.copy"><field name="book_id" ref="demo_book_passe_simple"/><field name="shelf">A-12</field></record>
+    <record id="demo_copy_harem_1" model="library.book.copy"><field name="book_id" ref="demo_book_harem"/><field name="shelf">S-03</field></record>
+    <record id="demo_copy_muqaddima_1" model="library.book.copy"><field name="book_id" ref="demo_book_muqaddima"/><field name="shelf">S-01</field></record>
+    <record id="demo_copy_miserables_1" model="library.book.copy"><field name="book_id" ref="demo_book_miserables"/><field name="shelf">A-30</field></record>
+    <record id="demo_copy_miserables_2" model="library.book.copy"><field name="book_id" ref="demo_book_miserables"/><field name="shelf">A-30</field><field name="condition">worn</field></record>
+    <record id="demo_copy_python_1" model="library.book.copy"><field name="book_id" ref="demo_book_python"/><field name="shelf">C-05</field></record>
+
+    <!-- Members (fictional people) -->
+    <record id="demo_member_salma" model="res.partner">
+        <field name="name">Salma Bennani (demo)</field>
+        <field name="email">salma.demo@example.com</field>
+        <field name="library_membership_type_id" ref="membership_type_student"/>
+    </record>
+    <record id="demo_member_youssef" model="res.partner">
+        <field name="name">Youssef Alaoui (demo)</field>
+        <field name="email">youssef.demo@example.com</field>
+        <field name="library_membership_type_id" ref="membership_type_standard"/>
+    </record>
+    <record id="demo_member_nadia" model="res.partner">
+        <field name="name">Nadia El Idrissi (demo)</field>
+        <field name="email">nadia.demo@example.com</field>
+        <field name="library_membership_type_id" ref="membership_type_researcher"/>
+    </record>
+    <function model="res.partner" name="action_library_enrol"
+              eval="[[ref('demo_member_salma'), ref('demo_member_youssef'), ref('demo_member_nadia')]]"/>
+
+    <!-- Loans: one on time, one late, one returned -->
+    <record id="demo_loan_on_time" model="library.loan">
+        <field name="member_id" ref="demo_member_salma"/>
+        <field name="copy_id" ref="demo_copy_passe_1"/>
+        <field name="date_loan" eval="(DateTime.today() - relativedelta(days=3)).strftime('%Y-%m-%d')"/>
+    </record>
+    <record id="demo_loan_late" model="library.loan">
+        <field name="member_id" ref="demo_member_youssef"/>
+        <field name="copy_id" ref="demo_copy_harem_1"/>
+        <field name="date_loan" eval="(DateTime.today() - relativedelta(days=25)).strftime('%Y-%m-%d')"/>
+    </record>
+    <record id="demo_loan_returned" model="library.loan">
+        <field name="member_id" ref="demo_member_nadia"/>
+        <field name="copy_id" ref="demo_copy_miserables_1"/>
+        <field name="date_loan" eval="(DateTime.today() - relativedelta(days=10)).strftime('%Y-%m-%d')"/>
+    </record>
+    <function model="library.loan" name="action_checkout"
+              eval="[[ref('demo_loan_on_time'), ref('demo_loan_late'), ref('demo_loan_returned')]]"/>
+    <function model="library.loan" name="action_return" eval="[[ref('demo_loan_returned')]]"/>
+    <function model="library.loan" name="_cron_library_daily"/>
+
+    <!-- Nadia waits for the only copy of Rêves de femmes, held by Youssef -->
+    <record id="demo_reservation_harem" model="library.reservation">
+        <field name="member_id" ref="demo_member_nadia"/>
+        <field name="book_id" ref="demo_book_harem"/>
+    </record>
+</odoo>

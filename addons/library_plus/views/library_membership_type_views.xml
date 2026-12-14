@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="library_membership_type_view_list" model="ir.ui.view">
+        <field name="name">library.membership.type.list</field>
+        <field name="model">library.membership.type</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="loan_days"/>
+                <field name="max_loans"/>
+                <field name="max_renewals"/>
+                <field name="grace_days"/>
+                <field name="fine_per_day"/>
+                <field name="max_unpaid_fines"/>
+                <field name="member_count"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="library_membership_type_view_form" model="ir.ui.view">
+        <field name="name">library.membership.type.form</field>
+        <field name="model">library.membership.type</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="e.g. Student"/></h1>
+                    </div>
+                    <group>
+                        <group string="Membership">
+                            <field name="validity_months"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group string="Loans">
+                            <field name="loan_days"/>
+                            <field name="max_loans"/>
+                            <field name="max_renewals"/>
+                            <field name="hold_days"/>
+                        </group>
+                        <group string="Fines">
+                            <field name="grace_days"/>
+                            <field name="fine_per_day"/>
+                            <field name="max_unpaid_fines"/>
+                            <field name="currency_id"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="library_membership_type_action" model="ir.actions.act_window">
+        <field name="name">Membership types</field>
+        <field name="res_model">library.membership.type</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

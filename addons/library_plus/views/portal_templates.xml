@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_my_home_library" name="Library entry in portal home" inherit_id="portal.portal_my_home" priority="40">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="title">My library</t>
+                <t t-set="url" t-value="'/my/library'"/>
+                <t t-set="placeholder_count" t-value="'library_loan_count'"/>
+            </t>
+        </xpath>
+    </template>
+
+    <template id="portal_my_library" name="My library">
+        <t t-call="portal.portal_layout">
+            <div class="o_library_portal">
+                <h2 class="mt-3">My library</h2>
+                <t t-if="not member">
+                    <p class="alert alert-info">You are not registered as a library member yet. Ask at the desk to enrol.</p>
+                </t>
+                <t t-else="">
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-3"><div class="card p-3">
+                            <small class="text-muted">Member number</small>
+                            <strong t-out="member.library_member_number"/>
+                        </div></div>
+                        <div class="col-md-3"><div class="card p-3">
+                            <small class="text-muted">Membership</small>
+                            <strong t-out="member.library_membership_type_id.name"/>
+                            <small>until <t t-out="member.library_membership_expiry"/></small>
+                        </div></div>
+                        <div class="col-md-3"><div class="card p-3">
+                            <small class="text-muted">Current loans</small>
+                            <strong t-out="len(current_loans)"/>
+                        </div></div>
+                        <div class="col-md-3"><div class="card p-3">
+                            <small class="text-muted">Unpaid fines</small>
+                            <strong t-out="member.library_unpaid_fines" t-options="{'widget': 'monetary', 'display_currency': member.library_currency_id}"/>
+                        </div></div>
+                    </div>
+
+                    <h4>Current loans</h4>
+                    <table class="table table-sm o_library_current_loans">
+                        <thead><tr><th>Book</th><th>Copy</th><th>Borrowed on</th><th>Due on</th><th>Status</th></tr></thead>
+                        <tbody>
+                            <tr t-foreach="current_loans" t-as="loan">
+                                <td t-out="loan.book_id.name"/>
+                                <td t-out="loan.copy_id.barcode"/>
+                                <td t-out="loan.date_loan"/>
+                                <td t-out="loan.date_due"/>
+                                <td>
+                                    <span t-if="loan.state == 'late'" class="badge text-bg-danger">Late</span>
+                                    <span t-else="" class="badge text-bg-info">On loan</span>
+                                </td>
+                            </tr>
+                            <tr t-if="not current_loans"><td colspan="5" class="text-muted">No book on loan.</td></tr>
+                        </tbody>
+                    </table>
+
+                    <h4 class="mt-4">Reservations</h4>
+                    <table class="table table-sm">
+                        <thead><tr><th>Book</th><th>Status</th><th>Position / pickup until</th></tr></thead>
+                        <tbody>
+                            <tr t-foreach="reservations" t-as="reservation">
+                                <td t-out="reservation.book_id.name"/>
+                                <td t-out="dict(reservation._fields['state'].selection).get(reservation.state)"/>
+                                <td>
+                                    <t t-if="reservation.state == 'waiting'">#<t t-out="reservation.queue_position"/></t>
+                                    <t t-else="" t-out="reservation.hold_until"/>
+                                </td>
+                            </tr>
+                            <tr t-if="not reservations"><td colspan="3" class="text-muted">No reservation.</td></tr>
+                        </tbody>
+                    </table>
+
+                    <h4 class="mt-4">History</h4>
+                    <table class="table table-sm">
+                        <thead><tr><th>Book</th><th>Borrowed on</th><th>Returned on</th><th>Fine</th></tr></thead>
+                        <tbody>
+                            <tr t-foreach="history_loans" t-as="loan">
+                                <td t-out="loan.book_id.name"/>
+                                <td t-out="loan.date_loan"/>
+                                <td t-out="loan.date_return"/>
+                                <td><t t-if="loan.fine_charged" t-out="loan.fine_charged" t-options="{'widget': 'monetary', 'display_currency': loan.currency_id}"/></td>
+                            </tr>
+                            <tr t-if="not history_loans"><td colspan="4" class="text-muted">No past loan.</td></tr>
+                        </tbody>
+                    </table>
+                </t>
+            </div>
+        </t>
+    </template>
+</odoo>

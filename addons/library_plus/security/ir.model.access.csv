@@ -1,0 +1,14 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_library_category_user,library.category user,model_library_category,group_library_user,1,1,1,0
+access_library_category_manager,library.category manager,model_library_category,group_library_manager,1,1,1,1
+access_library_author_user,library.author user,model_library_author,group_library_user,1,1,1,0
+access_library_author_manager,library.author manager,model_library_author,group_library_manager,1,1,1,1
+access_library_book_user,library.book user,model_library_book,group_library_user,1,1,1,0
+access_library_book_manager,library.book manager,model_library_book,group_library_manager,1,1,1,1
+access_library_book_copy_user,library.book.copy user,model_library_book_copy,group_library_user,1,1,1,0
+access_library_book_copy_manager,library.book.copy manager,model_library_book_copy,group_library_manager,1,1,1,1
+access_library_membership_type_user,library.membership.type user,model_library_membership_type,group_library_user,1,0,0,0
+access_library_membership_type_manager,library.membership.type manager,model_library_membership_type,group_library_manager,1,1,1,1
+access_library_loan_user,library.loan user,model_library_loan,group_library_user,1,1,1,1
+access_library_reservation_user,library.reservation user,model_library_reservation,group_library_user,1,1,1,1
+access_library_return_wizard_user,library.return.wizard user,model_library_return_wizard,group_library_user,1,1,1,1

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="mail_template_loan_due_soon" model="mail.template">
+        <field name="name">Library: loan due soon</field>
+        <field name="model_id" ref="model_library_loan"/>
+        <field name="subject">Reminder: "{{ object.book_id.name }}" is due on {{ object.date_due }}</field>
+        <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="email_to">{{ object.member_id.email_formatted }}</field>
+        <field name="body_html" type="html">
+<div>
+    <p>Hello <t t-out="object.member_id.name or ''"/>,</p>
+    <p>The book <strong t-out="object.book_id.name or ''"/> (copy <t t-out="object.copy_id.barcode or ''"/>)
+    is due on <strong t-out="object.date_due or ''"/>.</p>
+    <p>You can renew it once from the desk if nobody is waiting for it.</p>
+    <p><t t-out="object.company_id.name or ''"/></p>
+</div>
+        </field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+
+    <record id="mail_template_loan_overdue" model="mail.template">
+        <field name="name">Library: loan overdue</field>
+        <field name="model_id" ref="model_library_loan"/>
+        <field name="subject">Overdue: please return "{{ object.book_id.name }}"</field>
+        <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="email_to">{{ object.member_id.email_formatted }}</field>
+        <field name="body_html" type="html">
+<div>
+    <p>Hello <t t-out="object.member_id.name or ''"/>,</p>
+    <p>The book <strong t-out="object.book_id.name or ''"/> was due on <strong t-out="object.date_due or ''"/>.
+    Please bring it back as soon as possible: a fine of
+    <t t-out="object.membership_type_id.fine_per_day" t-options="{'widget': 'monetary', 'display_currency': object.currency_id}"/>
+    per day applies after the grace period.</p>
+    <p><t t-out="object.company_id.name or ''"/></p>
+</div>
+        </field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+
+    <record id="mail_template_reservation_ready" model="mail.template">
+        <field name="name">Library: reservation ready</field>
+        <field name="model_id" ref="model_library_reservation"/>
+        <field name="subject">Your reservation is ready: "{{ object.book_id.name }}"</field>
+        <field name="email_from">{{ (user.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="email_to">{{ object.member_id.email_formatted }}</field>
+        <field name="body_html" type="html">
+<div>
+    <p>Hello <t t-out="object.member_id.name or ''"/>,</p>
+    <p>The book <strong t-out="object.book_id.name or ''"/> is waiting for you at the desk
+    until <strong t-out="object.hold_until or ''"/>.</p>
+    <p>After that date it goes to the next member in the queue.</p>
+</div>
+        </field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+</odoo>

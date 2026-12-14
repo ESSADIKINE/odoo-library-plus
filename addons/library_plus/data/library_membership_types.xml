@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="membership_type_standard" model="library.membership.type">
+        <field name="name">Adult</field>
+        <field name="sequence">10</field>
+        <field name="loan_days">14</field>
+        <field name="max_loans">3</field>
+        <field name="max_renewals">1</field>
+        <field name="grace_days">2</field>
+        <field name="fine_per_day">2.0</field>
+        <field name="max_unpaid_fines">50.0</field>
+    </record>
+    <record id="membership_type_student" model="library.membership.type">
+        <field name="name">Student</field>
+        <field name="sequence">20</field>
+        <field name="loan_days">21</field>
+        <field name="max_loans">5</field>
+        <field name="max_renewals">2</field>
+        <field name="grace_days">3</field>
+        <field name="fine_per_day">1.0</field>
+        <field name="max_unpaid_fines">30.0</field>
+    </record>
+    <record id="membership_type_researcher" model="library.membership.type">
+        <field name="name">Researcher</field>
+        <field name="sequence">30</field>
+        <field name="loan_days">30</field>
+        <field name="max_loans">10</field>
+        <field name="max_renewals">3</field>
+        <field name="grace_days">5</field>
+        <field name="fine_per_day">2.0</field>
+        <field name="max_unpaid_fines">100.0</field>
+    </record>
+</odoo>

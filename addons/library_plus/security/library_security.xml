@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_library_user" model="res.groups">
+        <field name="name">Library: Librarian</field>
+        <field name="comment">Lends and returns copies, manages members and reservations.</field>
+    </record>
+
+    <record id="group_library_manager" model="res.groups">
+        <field name="name">Library: Manager</field>
+        <field name="comment">Also manages the catalogue settings and the loan policies.</field>
+        <field name="implied_ids" eval="[(4, ref('group_library_user'))]"/>
+    </record>
+
+    <!-- Administrators get the library manager rights. -->
+    <record id="base.group_system" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('group_library_manager'))]"/>
+    </record>
+</odoo>

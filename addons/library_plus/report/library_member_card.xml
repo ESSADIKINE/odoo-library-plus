@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_member_card">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="member">
+                <t t-call="web.basic_layout">
+                    <div class="page">
+                        <div style="width: 85.6mm; height: 54mm; border: 1px solid #333; border-radius: 3mm; padding: 4mm; font-family: sans-serif;">
+                            <div style="font-size: 9pt; color: #555;" t-out="member.company_id.name or res_company.name"/>
+                            <div style="font-size: 13pt; font-weight: bold; margin-top: 2mm;" t-out="member.name"/>
+                            <div style="font-size: 9pt;">
+                                <span t-out="member.library_membership_type_id.name"/> ·
+                                valid until <span t-out="member.library_membership_expiry"/>
+                            </div>
+                            <div style="margin-top: 3mm;" t-if="member.library_member_number">
+                                <img t-att-src="'/report/barcode/?barcode_type=%s&amp;value=%s&amp;width=%s&amp;height=%s' % ('Code128', member.library_member_number, 600, 120)"
+                                     style="width: 60mm; height: 12mm;" alt="Member barcode"/>
+                                <div style="font-size: 9pt; text-align: center; width: 60mm;" t-out="member.library_member_number"/>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

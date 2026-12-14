@@ -1,0 +1,50 @@
+name: Odoo tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      db:
+        image: postgres:16
+        env:
+          POSTGRES_USER: odoo
+          POSTGRES_PASSWORD: odoo
+          POSTGRES_DB: postgres
+        options: >-
+          --health-cmd "pg_isready -U odoo"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    container:
+      image: odoo:19.0
+      options: --user root
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install the module with demo data and run its tests
+        run: |
+          set -o pipefail
+          odoo --db_host db --db_user odoo --db_password odoo -d library_test \
+            --addons-path=/usr/lib/python3/dist-packages/odoo/addons,"$GITHUB_WORKSPACE/addons" \
+            -i library_plus --with-demo --test-tags /library_plus \
+            --stop-after-init --log-level=test --http-port=8069 2>&1 | tee odoo.log
+
+      - name: Fail on errors in the log
+        run: |
+          if grep -E " (ERROR|CRITICAL) " odoo.log; then
+            echo "::error::Odoo logged errors"; exit 1
+          fi
+          grep -E "library_plus: [0-9]+ tests|Ran [0-9]+ tests|tests? .* library_plus" odoo.log || true
+
+      - name: Upload the log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: odoo-log
+          path: odoo.log

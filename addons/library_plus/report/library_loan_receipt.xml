@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_loan_receipt">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="loan">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Loan <span t-out="loan.name"/></h2>
+                        <table class="table table-sm mt-3">
+                            <tr><th>Member</th><td><span t-out="loan.member_id.name"/> (<span t-out="loan.member_id.library_member_number"/>)</td></tr>
+                            <tr><th>Book</th><td t-out="loan.book_id.name"/></tr>
+                            <tr><th>Copy</th><td t-out="loan.copy_id.barcode"/></tr>
+                            <tr><th>Borrowed on</th><td t-out="loan.date_loan"/></tr>
+                            <tr><th>Due on</th><td><strong t-out="loan.date_due"/></td></tr>
+                            <tr t-if="loan.date_return"><th>Returned on</th><td t-out="loan.date_return"/></tr>
+                            <tr t-if="loan.fine_charged"><th>Fine</th>
+                                <td t-out="loan.fine_charged" t-options="{'widget': 'monetary', 'display_currency': loan.currency_id}"/></tr>
+                        </table>
+                        <p class="text-muted small">
+                            Late returns: <span t-out="loan.membership_type_id.fine_per_day" t-options="{'widget': 'monetary', 'display_currency': loan.currency_id}"/>
+                            per day after <span t-out="loan.membership_type_id.grace_days"/> grace day(s).
+                        </p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
