@@ -29,6 +29,34 @@ def ref(name):
     return rows[0]["res_id"]
 
 
+# A Moroccan library: name and currency (dirham) of the demo company.
+mad = call("res.currency", "search_read", [("name", "=", "MAD")], fields=["id"], context={"active_test": False})[0]["id"]
+call("res.currency", "write", [mad], {"active": True})
+company = call("res.company", "search", [], limit=1)
+call("res.company", "write", company, {"name": "Médiathèque Al Qalam (demo)", "currency_id": mad, "city": "Casablanca"})
+call("library.membership.type", "write", call("library.membership.type", "search", []), {"currency_id": mad})
+
+# Loan history over the last months, returned on time, so the analysis has data.
+from datetime import date, timedelta
+
+today = date.today()
+history = [
+    ("demo_copy_passe_2", "demo_member_salma", 95, 12),
+    ("demo_copy_miserables_2", "demo_member_nadia", 88, 20),
+    ("demo_copy_muqaddima_1", "demo_member_nadia", 70, 25),
+    ("demo_copy_passe_2", "demo_member_youssef", 62, 10),
+    ("demo_copy_miserables_2", "demo_member_salma", 50, 14),
+    ("demo_copy_muqaddima_1", "demo_member_salma", 41, 18),
+    ("demo_copy_passe_2", "demo_member_nadia", 33, 9),
+    ("demo_copy_miserables_2", "demo_member_youssef", 30, 11),
+]
+for copy_xmlid, member_xmlid, days_ago, kept in history:
+    start = today - timedelta(days=days_ago)
+    loan = call("library.loan", "create", {"member_id": ref(member_xmlid), "copy_id": ref(copy_xmlid), "date_loan": str(start)})
+    call("library.loan", "action_checkout", [loan])
+    call("library.loan", "write", [loan], {"state": "returned", "date_return": str(start + timedelta(days=kept))})
+    call("library.book.copy", "write", [ref(copy_xmlid)], {"state": "available"})
+
 # Admin becomes a member with one loan, for the portal screenshot.
 admin_partner = call("res.users", "read", [uid], fields=["partner_id"])[0]["partner_id"][0]
 call("res.partner", "action_library_enrol", [admin_partner])

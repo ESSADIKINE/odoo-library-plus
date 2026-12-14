@@ -36,6 +36,7 @@
 
     <!-- Books (no ISBN in demo data: the ISBN lookup is shown on a book you add) -->
     <record id="demo_book_passe_simple" model="library.book">
+        <field name="image_1920" type="base64" file="library_plus/static/demo/cover_passe_simple.jpg"/>
         <field name="name">Le Passé simple</field>
         <field name="author_ids" eval="[(6, 0, [ref('demo_author_chraibi')])]"/>
         <field name="category_id" ref="demo_cat_novel"/>
@@ -44,6 +45,7 @@
         <field name="replacement_cost">90</field>
     </record>
     <record id="demo_book_harem" model="library.book">
+        <field name="image_1920" type="base64" file="library_plus/static/demo/cover_harem.jpg"/>
         <field name="name">Rêves de femmes : une enfance au harem</field>
         <field name="author_ids" eval="[(6, 0, [ref('demo_author_mernissi')])]"/>
         <field name="category_id" ref="demo_cat_social"/>
@@ -51,6 +53,7 @@
         <field name="replacement_cost">110</field>
     </record>
     <record id="demo_book_muqaddima" model="library.book">
+        <field name="image_1920" type="base64" file="library_plus/static/demo/cover_muqaddima.jpg"/>
         <field name="name">المقدمة (Al-Muqaddima)</field>
         <field name="author_ids" eval="[(6, 0, [ref('demo_author_khaldun')])]"/>
         <field name="category_id" ref="demo_cat_social"/>
@@ -58,6 +61,7 @@
         <field name="replacement_cost">150</field>
     </record>
     <record id="demo_book_miserables" model="library.book">
+        <field name="image_1920" type="base64" file="library_plus/static/demo/cover_miserables.jpg"/>
         <field name="name">Les Misérables</field>
         <field name="author_ids" eval="[(6, 0, [ref('demo_author_hugo')])]"/>
         <field name="category_id" ref="demo_cat_novel"/>
@@ -66,6 +70,7 @@
         <field name="replacement_cost">120</field>
     </record>
     <record id="demo_book_python" model="library.book">
+        <field name="image_1920" type="base64" file="library_plus/static/demo/cover_python.jpg"/>
         <field name="name">Introduction to Python for data analysis</field>
         <field name="category_id" ref="demo_cat_computing"/>
         <field name="language">en</field>
