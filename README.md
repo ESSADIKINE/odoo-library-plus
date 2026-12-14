@@ -1,4 +1,7 @@
 # Library Plus: custom library management on Odoo Community 19
+n![Library Plus on Odoo Community](docs/cover.png)
+
+![Odoo tests](https://github.com/ESSADIKINE/odoo-library-plus/actions/workflows/tests.yml/badge.svg)
 
 Tailor-made library (bibliothèque) management built as an Odoo Community module: catalogue, physical copies,
 members, loans, renewals, late fines, reservations queue, ISBN lookup, automatic reminders and a member portal.
