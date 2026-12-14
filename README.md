@@ -1,5 +1,6 @@
 # Library Plus: custom library management on Odoo Community 19
-n![Library Plus on Odoo Community](docs/cover.png)
+
+![Library Plus on Odoo Community](docs/cover.png)
 
 ![Odoo tests](https://github.com/ESSADIKINE/odoo-library-plus/actions/workflows/tests.yml/badge.svg)
 
