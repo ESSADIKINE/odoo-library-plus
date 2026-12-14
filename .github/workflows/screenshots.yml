@@ -26,15 +26,15 @@ jobs:
 
       - name: Create the demo database
         run: |
-          docker run --rm --network host -v "$PWD/addons:/mnt/extra-addons" odoo:19.0 \
-            odoo --db_host 127.0.0.1 --db_user odoo --db_password odoo -d demo \
+          docker run --rm --network host -e HOST=127.0.0.1 -e USER=odoo -e PASSWORD=odoo \
+            -v "$PWD/addons:/mnt/extra-addons" odoo:19.0 odoo -d demo \
             --addons-path=/mnt/extra-addons,/usr/lib/python3/dist-packages/odoo/addons \
             -i library_plus --with-demo --stop-after-init
 
       - name: Start Odoo
         run: |
-          docker run -d --name odoo --network host -v "$PWD/addons:/mnt/extra-addons" odoo:19.0 \
-            odoo --db_host 127.0.0.1 --db_user odoo --db_password odoo -d demo --db-filter '^demo$' \
+          docker run -d --name odoo --network host -e HOST=127.0.0.1 -e USER=odoo -e PASSWORD=odoo \
+            -v "$PWD/addons:/mnt/extra-addons" odoo:19.0 odoo -d demo --db-filter '^demo$' \
             --addons-path=/mnt/extra-addons,/usr/lib/python3/dist-packages/odoo/addons --http-port 8069
           for i in $(seq 1 60); do curl -sf http://localhost:8069/web/login >/dev/null && break; sleep 2; done
 
